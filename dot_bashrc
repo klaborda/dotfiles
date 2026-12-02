@@ -1,5 +1,35 @@
-
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                   # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
 . "$HOME/.cargo/env"
+
+# SOPS age key location
+export SOPS_AGE_KEY_FILE="$HOME/.sops/key.txt"
+
+# Created by `pipx` on 2026-04-02 02:28:51
+export PATH="$PATH:/home/klaborda/.local/bin"
+
+alias oc='opencode'
+alias task='go-task'
+alias vi='nvim'
+alias gs='git status'
+alias k='kubectl'
+alias get-random-key="openssl rand -base64 32 | tr -d '/+=' | tr -d '\n' | wl-copy"
+export EDITOR='nvim'
+
+function get_k8s_secret() {
+  local secret=$1
+  local ns=$2
+
+  if [[ -z "$secret" || -z "$ns" ]]; then
+    echo "Usage: get_k8s_secret <secret-name> <namespace>" >&2
+    return 1
+  fi
+
+  kubectl get secret "$secret" -o json -n "$ns" | jq '.data | to_entries[] | "\(.key): \(.value | @base64d)"'
+}
+
+eval "$(zoxide init bash)"
+
+# bw CLI configured via GitHub repo secrets (BW_HOST, BW_CLIENTID, BW_CLIENTSECRET, BW_PASSWORD)
+

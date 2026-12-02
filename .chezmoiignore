@@ -1,1 +1,9 @@
 **/.git
+
+# opencode: secrets and dependency state stay out of the repo
+.config/opencode/service.json
+.config/opencode/node_modules
+.config/opencode/package.json
+.config/opencode/package-lock.json
+.config/opencode/bun.lock
+.config/opencode/.gitignore
