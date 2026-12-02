@@ -1,3 +1,7 @@
+[font]
+normal.family = "SauceCodePro Nerd Font"
+size = 16
+
 [[hints.enabled]]
 hyperlinks = true
 command = "wl-copy"
