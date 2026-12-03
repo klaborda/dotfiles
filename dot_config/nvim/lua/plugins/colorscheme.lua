@@ -1,12 +1,12 @@
 return {
-  -- add gruvbox
-  { "rose-pine/neovim" },
+  -- add tokyonight
+  { "folke/tokyonight.nvim", opts = { style = "moon" } },
 
-  -- Configure LazyVim to load gruvbox
+  -- Configure LazyVim to load tokyonight
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "rose-pine",
+      colorscheme = "tokyonight",
     },
   },
 }
