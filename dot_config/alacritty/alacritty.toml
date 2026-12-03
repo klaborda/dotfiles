@@ -1,5 +1,8 @@
 [general]
-import = ["~/.config/alacritty/themes/tokyonight_moon.toml"]
+import = [
+  "~/.config/alacritty/themes/tokyonight_moon.toml",
+  "~/.config/alacritty/local.toml", # machine-specific overrides; not managed by chezmoi, missing file is skipped
+]
 
 [[hints.enabled]]
 hyperlinks = true
