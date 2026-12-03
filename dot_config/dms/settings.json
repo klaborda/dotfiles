@@ -1,0 +1,8 @@
+{
+  "dmsWindowsFloatingSeeded": [
+    "niri"
+  ],
+  "configVersion": 42,
+  "currentThemeName": "custom",
+  "customThemeFile": "~/.config/dms/themes/tokyonight-night-moon.json"
+}
