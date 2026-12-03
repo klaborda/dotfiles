@@ -6,3 +6,9 @@ post_processing = true
 action = "Copy"
 mouse = { enabled = true }
 binding = { key = "Y", mods = "Control|Shift" }
+
+# Keep text away from edges: DMS rounds+clips window corners (radius 16),
+# which clipped glyphs at the top-left with default zero padding
+[window]
+padding = { x = 12, y = 12 }
+dynamic_padding = true
