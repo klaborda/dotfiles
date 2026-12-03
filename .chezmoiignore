@@ -7,3 +7,22 @@
 .config/opencode/package-lock.json
 .config/opencode/bun.lock
 .config/opencode/.gitignore
+
+# REAPER: caches, downloaded themes/packs, and machine-regenerable scan state stay out
+.config/REAPER/Data
+.config/REAPER/ColorThemes
+.config/REAPER/ReaPack
+.config/REAPER/Scripts
+.config/REAPER/UserPlugins
+.config/REAPER/MetadataCaches
+.config/REAPER/AutomationItems
+.config/REAPER/Cursors
+.config/REAPER/OSC
+.config/REAPER/ReaImGui
+.config/REAPER/reaper-vstplugins64.ini
+.config/REAPER/reaper-vstshells64.ini
+.config/REAPER/reaper-jsfx.ini
+.config/REAPER/reaper-fxtags.ini
+.config/REAPER/reaper-recentfx.ini
+.config/REAPER/reaper-reginfo2.ini
+.config/REAPER/reaper-wndpos.ini
