@@ -3,8 +3,10 @@ if [ -f /etc/bashrc ]; then
     . /etc/bashrc
 fi
 
-# Use the session's gcr-ssh-agent (keyring) socket for SSH auth
-export SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/gcr/ssh}"
+# Use OpenSSH's own socket-activated agent (NOT gcr-ssh-agent: its passphrase
+# prompt hangs indefinitely outside GNOME, wedging every ssh sign request).
+# Force-set: niri's session env may carry a stale SSH_AUTH_SOCK from login.
+export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                   # This loads nvm
