@@ -26,3 +26,6 @@
 .config/REAPER/reaper-recentfx.ini
 .config/REAPER/reaper-reginfo2.ini
 .config/REAPER/reaper-wndpos.ini
+
+# niri one-off backups
+.config/niri/*.backup.*
