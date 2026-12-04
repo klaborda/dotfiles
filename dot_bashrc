@@ -41,3 +41,6 @@ eval "$(zoxide init bash)"
 
 # bw CLI configured via GitHub repo secrets (BW_HOST, BW_CLIENTID, BW_CLIENTSECRET, BW_PASSWORD)
 
+
+# opencode
+export PATH=/home/klaborda/.opencode/bin:$PATH
