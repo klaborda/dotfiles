@@ -244,6 +244,17 @@ binds {
     Print hotkey-overlay-title="Screenshot: Region" { spawn "dms" "screenshot"; }
     Ctrl+Print hotkey-overlay-title="Screenshot: Full Screen" { spawn "dms" "screenshot" "full"; }
     Alt+Print hotkey-overlay-title="Screenshot: Window" { spawn "dms" "screenshot" "window"; }
+    // === Screenshots (MacBook: no Print key) ===
+    Mod+Shift+S hotkey-overlay-title="Screenshot: Region" { spawn "dms" "screenshot"; }
+    Mod+Ctrl+Shift+S hotkey-overlay-title="Screenshot: Full Screen" { spawn "dms" "screenshot" "full"; }
+    Mod+Alt+Shift+S hotkey-overlay-title="Screenshot: Window" { spawn "dms" "screenshot" "window"; }
+    // === Screen Recording ===
+    Mod+Ctrl+V hotkey-overlay-title="Screen Recording: Start/Stop" {
+        spawn "sh" "-c" "pgrep -x wf-recorder >/dev/null && killall wf-recorder || wf-recorder -f \"$HOME/Videos/Recording from $(date +%F %H-%M-%S).mp4\"";
+    }
+    Mod+Ctrl+Shift+V hotkey-overlay-title="Screen Recording (Region): Start/Stop" {
+        spawn "sh" "-c" "pgrep -x wf-recorder >/dev/null && killall wf-recorder || wf-recorder -g \"$(slurp)\" -f \"$HOME/Videos/Recording from $(date +%F %H-%M-%S).mp4\"";
+    }
     // === Display Profiles ===
     Mod+P hotkey-overlay-title="Cycle Display Profile" {
         spawn "dms" "ipc" "outputs" "cycleProfile";
