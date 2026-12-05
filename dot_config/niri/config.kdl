@@ -259,3 +259,14 @@ include optional=true "dms/binds.kdl"
 include optional=true "dms/outputs.kdl"
 include optional=true "dms/cursor.kdl"
 include optional=true "dms/input.kdl"
+
+// Steam: no focus ring (it clashes with Steam's chrome) and tighter corners than
+// the global 16px. Must stay below the dms includes — later rules win, and
+// dms/layout.kdl sets geometry-corner-radius 16 for every window.
+window-rule {
+    match app-id=r#"^steam$"#
+    focus-ring { off; }
+    border { off; }
+    geometry-corner-radius 8
+    clip-to-geometry true
+}
