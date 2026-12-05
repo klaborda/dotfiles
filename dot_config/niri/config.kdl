@@ -193,6 +193,12 @@ window-rule {
     border { off; }
 }
 window-rule {
+    match app-id=r#"^discord$"#
+    match app-id=r#"^dev\.vencord\.Vesktop$"#
+    focus-ring { off; }
+    border { off; }
+}
+window-rule {
     match app-id=r#"^org\.gnome\."#
     draw-border-with-background false
     geometry-corner-radius 12
