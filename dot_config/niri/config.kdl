@@ -187,6 +187,12 @@ window-rule {
     default-column-width {}
 }
 window-rule {
+    // REAPER's dark chrome blends with the focus ring; draw nothing around it.
+    match app-id=r#"^REAPER$"#
+    focus-ring { off; }
+    border { off; }
+}
+window-rule {
     match app-id=r#"^org\.gnome\."#
     draw-border-with-background false
     geometry-corner-radius 12
