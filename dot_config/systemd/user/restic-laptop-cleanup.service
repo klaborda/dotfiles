@@ -1,0 +1,11 @@
+[Unit]
+Description=Cleanup laptop restic snapshots via forget+prune
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=30
+EnvironmentFile=/etc/restic-laptop.env
+ExecStartPre=restic unlock
+ExecStart=restic forget --verbose --prune --keep-last 7 --keep-hourly 24 --keep-daily 14 --keep-weekly 4 --keep-monthly 6
+ExecStartPost=restic unlock

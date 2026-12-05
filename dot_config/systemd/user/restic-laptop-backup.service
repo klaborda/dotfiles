@@ -1,0 +1,25 @@
+[Unit]
+Description=Restic backup of klaborda-laptop dirs to Optimus NAS
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=30
+EnvironmentFile=/etc/restic-laptop.env
+ExecStartPre=restic unlock
+ExecStart=restic backup --verbose \
+  --exclude-caches \
+  --exclude '*/node_modules' \
+  --exclude '*.iso' \
+  --exclude '*/.cache' \
+  --exclude '*/__pycache__' \
+  --exclude '*/.venv' \
+  --exclude '*/target' \
+  --exclude '*/.terraform' \
+  /home/klaborda/code \
+  /home/klaborda/Documents \
+  /home/klaborda/obsidian \
+  /home/klaborda/Pictures \
+  /home/klaborda/Wallpapers \
+  /home/klaborda/Downloads
+ExecStartPost=restic unlock
