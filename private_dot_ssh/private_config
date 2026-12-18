@@ -1,0 +1,42 @@
+# Auto-add keys to the agent on first use; passphrase asked once, cached in keyring
+AddKeysToAgent yes
+
+# Laborda homelab (hosts from ~/dev/homelab/README.md)
+Host pve
+    HostName 192.168.86.4
+    User root
+Host server
+    HostName 192.168.86.12
+    User klaborda
+Host server-ts
+    HostName 100.100.3.123
+    User klaborda
+Host portal
+    HostName 192.168.86.13
+    User root
+Host portal-ts
+    HostName 100.125.153.89
+    User root
+Host homepage
+    HostName 192.168.86.39
+    User root
+Host idp
+    HostName 192.168.86.10
+    User root
+Host optimus
+    User admin
+    HostName 192.168.86.5
+    Port 5678
+Host optimus-ts
+    HostName optimus.tail96fb0.ts.net
+    User admin
+    Port 5678
+    HostKeyAlias "[100.123.228.1]:5678"
+
+# Forgejo git SSH — git.laborda.me wildcard resolves to portal (no :2222);
+# the git SSH daemon lives on server's LAN IP. Alias keeps remotes short:
+# git@git.laborda.me:klaborda/<repo>.git
+Host git.laborda.me
+    HostName 192.168.86.12
+    Port 2222
+    User git

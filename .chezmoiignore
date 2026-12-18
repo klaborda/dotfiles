@@ -29,3 +29,6 @@
 
 # niri one-off backups
 .config/niri/*.backup.*
+
+# SSH client config only on the two workstations
+{{ if and (ne .chezmoi.hostname "klaborda-desktop") (ne .chezmoi.hostname "klaborda-laptop") }}.ssh/config{{ end }}
