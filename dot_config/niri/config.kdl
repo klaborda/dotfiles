@@ -270,3 +270,14 @@ window-rule {
     geometry-corner-radius 8
     clip-to-geometry true
 }
+
+// Dwarf Fortress (Steam): same treatment as Steam — no ring/border over the
+// game view, sharp corners (dms rounds every window to 16px). Must stay below
+// the dms includes; later rules win.
+window-rule {
+    match app-id=r#"^dwarfort$"#
+    focus-ring { off; }
+    border { off; }
+    geometry-corner-radius 0
+    clip-to-geometry true
+}
