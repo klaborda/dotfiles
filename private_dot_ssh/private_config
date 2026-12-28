@@ -2,7 +2,7 @@
 AddKeysToAgent yes
 
 # Laborda homelab (hosts from ~/dev/homelab/README.md)
-Host pve
+Host pve proxmox
     HostName 192.168.86.4
     User root
 Host server
