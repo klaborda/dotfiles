@@ -136,7 +136,11 @@ overview {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 environment {
   XDG_CURRENT_DESKTOP "niri"
+  DISPLAY ":0"
 }
+// niri has no built-in XWayland. xwayland-satellite provides the X11 display
+// that X11-only apps (Steam, Dwarf Fortress) need.
+spawn-at-startup "xwayland-satellite"
 hotkey-overlay {
     skip-at-startup
 }
