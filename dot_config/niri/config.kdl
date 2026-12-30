@@ -285,3 +285,19 @@ window-rule {
     geometry-corner-radius 0
     clip-to-geometry true
 }
+
+// Minecraft via Prism (native Wayland): the glow is the layout shadow, the
+// "gap" is gaps + focus ring drawn into it. Strip ring, border and shadow so
+// nothing glows over the game, sharp corners like DF. Prism names the game
+// window after the modpack (app-id == title == instance name), so a new pack
+// needs its app-id added as another match line — find it with `niri msg windows`.
+// Must stay below the dms includes; later rules win.
+window-rule {
+    match app-id=r#"^Integrated Boogaloo$"#
+    match title=r#"^Minecraft"#
+    focus-ring { off; }
+    border { off; }
+    shadow { off; }
+    geometry-corner-radius 0
+    clip-to-geometry true
+}
